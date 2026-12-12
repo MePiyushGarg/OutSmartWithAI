@@ -1,0 +1,112 @@
+# ============================================================
+#  Niche + pipeline configuration. Edit values here, not in code.
+# ============================================================
+niche:
+  name: "AI Tools & Software Workflows"
+  audience: "Tier-1 English speakers: US, UK, Canada, Australia, EU"
+  region_code: "US"
+  relevance_language: "en"
+
+publishing:
+  # Peak Tier-1 slots (UTC). 17:00Z = 12:00 PM EST, 23:30Z = 6:30 PM EST.
+  primary_slot_utc: "17:00"
+  alt_slot_utc: "23:30"
+  rotate_slots: false            # true = alternate primary/alt slot by day of year
+  category_id: "28"              # Science & Technology
+  declare_synthetic_media: false # true adds status.containsSyntheticMedia=true on upload
+  made_for_kids: false
+
+languages:
+  default_language: "en"
+  default_audio_language: "en"
+  # Ordered by priority: the first (MAX_CAPTION_TRACKS - 1) are uploaded.
+  caption_languages: ["es", "hi", "pt", "de", "fr", "ja"]
+  localization_languages: ["es", "pt", "fr", "de", "hi", "ja", "ar"]
+  # 5 tracks (English + 4) = 5 x 400 = 2,000 quota units per day.
+  max_caption_tracks: 5
+  language_names:
+    en: "English"
+    es: "Español"
+    pt: "Português"
+    fr: "Français"
+    de: "Deutsch"
+    hi: "हिन्दी"
+    ja: "日本語"
+    ar: "العربية"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 60
+  min_seconds: 35
+  max_seconds: 48
+  min_scene_seconds: 2.5
+  max_scene_seconds: 3.5
+  min_scenes: 10
+  max_scenes: 14
+  crf: 18
+  audio_bitrate: "192k"
+  # Lower caption zone that must stay free of text (YouTube's native CC renders here)
+  clean_zone_y: [1150, 1550]
+  accent_color: "0x22d3ee"
+
+audio:
+  voices: ["en-US-AndrewMultilingualNeural", "en-US-BrianNeural"]
+  rate: "+2%"
+  pitch: "+0Hz"
+  target_lufs: -14
+  sfx_db: -22
+  scene_lead_in_seconds: 0.08
+  whisper_model: "base.en"
+
+quality:
+  pass_threshold: 8.0
+  max_regeneration_attempts: 3   # regenerations after the first render
+  max_topics_tried: 3            # topic #1, then backups #2, #3
+  max_script_timing_rewrites: 3
+
+research:
+  candidates_to_return: 5
+  youtube:
+    enabled: true
+    lookback_days: 14
+    max_queries: 4               # each search.list call costs 100 quota units
+    outlier_threshold: 3.0
+    queries:
+      - "AI workflow"
+      - "AI tool nobody talks about"
+      - "automate with AI"
+      - "best free AI tool"
+  hacker_news:
+    enabled: true
+    lookback_days: 3
+    min_points: 5
+  github_trending:
+    enabled: true
+  google_trends:
+    enabled: true
+  vidiq:
+    enabled: true
+    # vidIQ's API is access-limited; adjust these three if your plan documents different ones.
+    base_url: "https://api.vidiq.com"
+    keyword_path: "/v1/keywords/overview"
+    keyword_param: "keyword"
+    monthly_credit_limit: 150
+    safety_reserve: 10           # never spend the last 10 credits of the month
+    max_credits_per_run: 10
+    credits_per_call: 5
+    validate_top_n: 2
+  dedupe:
+    tool_cooldown_days: 120
+    semantic_threshold: 0.86     # cosine similarity (Gemini embeddings)
+    lexical_threshold: 0.55      # fallback when embeddings are unavailable
+  ledger_avoid_list_size: 40
+
+comments:
+  lookback_days: 30
+  max_videos: 30
+  max_replies_per_run: 25
+  max_replies_per_day: 80        # 80 x 50 quota units = 4,000 units/day; keeps room for the daily upload
+  max_reply_chars: 220
+  batch_size: 10
+  pause_seconds: [3, 8]
