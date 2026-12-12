@@ -1,0 +1,55 @@
+name: Comment Responder Agent
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'       # every 2 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-factory-state
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: ${{ github.workspace }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_WEB_CLIENT_ID: ${{ secrets.YOUTUBE_WEB_CLIENT_ID }}
+      YOUTUBE_WEB_CLIENT_SECRET: ${{ secrets.YOUTUBE_WEB_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      MY_CHANNEL_ID: ${{ secrets.MY_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install lightweight API dependencies
+        run: pip install google-api-python-client google-auth google-auth-httplib2 google-genai requests PyYAML
+
+      - name: Reply to new comments
+        run: python agents/comment_engagement_agent.py
+
+      - name: Commit updated reply ledger
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/replied_comments.json
+          if git diff --cached --quiet; then
+            echo "No new replies to commit"
+          else
+            git commit -m "chore(state): update replied comments [skip ci]"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
