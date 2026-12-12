@@ -15,7 +15,11 @@ import requests
 
 log = logging.getLogger("llm")
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+# Tried in order; the first model that works for your API key is used for the whole run.
+# Set the GEMINI_MODEL environment variable to force a specific model.
+GEMINI_MODELS = [m for m in (os.getenv("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.5-flash",
+                             "gemini-3.1-flash-lite", "gemini-2.5-flash") if m]
+_working_model: str | None = None
 GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001")
 GROQ_TEXT_MODEL = os.getenv("GROQ_TEXT_MODEL", "llama-3.3-70b-versatile")
 GROQ_VISION_MODEL = os.getenv("GROQ_VISION_MODEL", "meta-llama/llama-4-scout-17b-16e-instruct")
@@ -79,7 +83,17 @@ def _retry(fn, attempts: int = 4):
 
 
 # ------------------------------------------------------------------ Gemini
-def _gemini_generate(prompt, system, images, json_mode, temperature, max_tokens, thinking):
+def _thinking_cfg(model: str, thinking: bool, types):
+    """Gemini 2.5 uses thinking_budget; Gemini 3.x uses thinking_level (thinking_budget is no longer supported)."""
+    try:
+        if model.startswith("gemini-2.5"):
+            return None if thinking else types.ThinkingConfig(thinking_budget=0)
+        return types.ThinkingConfig(thinking_level="HIGH") if thinking else None  # 3.x default level is fine for JSON tasks
+    except Exception:  # noqa: BLE001  (older SDKs without thinking_level)
+        return None
+
+
+def _gemini_call(model, prompt, system, images, json_mode, temperature, max_tokens, thinking):
     from google import genai
     from google.genai import types
 
@@ -89,19 +103,49 @@ def _gemini_generate(prompt, system, images, json_mode, temperature, max_tokens,
     client = genai.Client(api_key=key)
     parts = [types.Part.from_bytes(data=Path(p).read_bytes(), mime_type=_mime(p)) for p in (images or [])]
     parts.append(types.Part.from_text(text=prompt))
-    cfg: dict[str, Any] = dict(system_instruction=system, temperature=temperature,
-                               max_output_tokens=max_tokens)
+    cfg: dict[str, Any] = dict(system_instruction=system, temperature=temperature, max_output_tokens=max_tokens)
     if json_mode:
         cfg["response_mime_type"] = "application/json"
-    if not thinking:
-        cfg["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
-    _throttle()
-    resp = client.models.generate_content(model=GEMINI_MODEL, contents=parts,
-                                          config=types.GenerateContentConfig(**cfg))
+    tc = _thinking_cfg(model, thinking, types)
+    for use_thinking_cfg in ((True, False) if tc is not None else (False,)):
+        c = dict(cfg)
+        if use_thinking_cfg:
+            c["thinking_config"] = tc
+        _throttle()
+        try:
+            resp = client.models.generate_content(model=model, contents=parts,
+                                                  config=types.GenerateContentConfig(**c))
+            break
+        except Exception as e:  # noqa: BLE001
+            if use_thinking_cfg and "thinking" in str(e).lower():
+                log.warning("Model %s rejected the thinking config; retrying without it", model)
+                continue
+            raise
     text = resp.text
     if not text:
         raise LLMError("Gemini returned an empty response")
     return text
+
+
+def _gemini_generate(prompt, system, images, json_mode, temperature, max_tokens, thinking):
+    """Try each candidate model until one works for this API key (Google retires models for new keys)."""
+    global _working_model
+    candidates = [_working_model] if _working_model else GEMINI_MODELS
+    last: Exception | None = None
+    for i, model in enumerate(candidates):
+        try:
+            text = _gemini_call(model, prompt, system, images, json_mode, temperature, max_tokens, thinking)
+            _working_model = model
+            return text
+        except Exception as e:  # noqa: BLE001
+            msg = str(e).lower()
+            unavailable = any(k in msg for k in ("404", "not_found", "not found", "no longer available", "limit: 0"))
+            if unavailable and i < len(candidates) - 1:
+                log.warning("Gemini model %s is not available for this key; trying the next one", model)
+                last = e
+                continue
+            raise
+    raise last or LLMError("No Gemini model available")
 
 
 # ------------------------------------------------------------------ Groq
