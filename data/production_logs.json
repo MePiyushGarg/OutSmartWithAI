@@ -101,6 +101,35 @@
       "fix_target": "audio",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-12T18:18:50Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Context Mode",
+      "attempt": 1,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-12T18:31:43Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Context Mode",
+      "attempt": 2,
+      "quality_score": 8.6,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.4,
+        "actionability": 1.8,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.8
+      },
+      "critique_notes": [
+        "Text truncation error in Scene 2 and 6 ('context window u') severely hurts perceived production polish.",
+        "Terminal steps and JSON config cards look authentic and high-value.",
+        "Audio pacing and visual transitions keep momentum high despite the ~39s duration."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-12T18:36:27Z"
     }
   ],
   "vidiq_credits": {}
