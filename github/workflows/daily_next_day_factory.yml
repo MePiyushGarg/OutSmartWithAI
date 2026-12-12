@@ -1,0 +1,96 @@
+name: Daily Next-Day Short Factory
+
+on:
+  schedule:
+    - cron: '0 10 * * *'        # 10:00 UTC daily: build + schedule tomorrow's Short
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Produce and score the video but do NOT upload (safe test)"
+        type: boolean
+        default: false
+      force:
+        description: "Schedule even if tomorrow already has a Short"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-factory-state
+  cancel-in-progress: false
+
+jobs:
+  factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: "1"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_WEB_CLIENT_ID: ${{ secrets.YOUTUBE_WEB_CLIENT_ID }}
+      YOUTUBE_WEB_CLIENT_SECRET: ${{ secrets.YOUTUBE_WEB_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      VIDIQ_API_KEY: ${{ secrets.VIDIQ_API_KEY }}
+      MY_CHANNEL_ID: ${{ secrets.MY_CHANNEL_ID }}
+      DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+      FORCE: ${{ inputs.force && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core fonts-liberation || \
+          sudo apt-get install -y ffmpeg fonts-noto-color-emoji fonts-dejavu-core fonts-liberation
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Cache Whisper model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-whisper-base-en-v1
+
+      - name: Build, score and schedule tomorrow's Short
+        run: python orchestrator.py
+
+      - name: Upload video + captions artifact (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-day-short
+          path: |
+            output/next_day_short.mp4
+            output/*.srt
+            output/script.json
+            output/quality_report.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Commit updated state ledgers
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit"
+          else
+            git commit -m "chore(state): update ledgers [skip ci]"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
