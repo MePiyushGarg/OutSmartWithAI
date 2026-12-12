@@ -1,1 +1,107 @@
-{"runs": [], "vidiq_credits": {}}
+{
+  "runs": [
+    {
+      "status": "attempt_error",
+      "tool_name": "context-mode",
+      "attempt": 1,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-12T17:51:36Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "context-mode",
+      "attempt": 2,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-12T17:55:25Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "context-mode",
+      "attempt": 3,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-12T18:01:51Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "context-mode",
+      "attempt": 4,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-12T18:02:42Z"
+    },
+    {
+      "status": "topic_discarded",
+      "tool_name": "context-mode",
+      "rank": 1,
+      "logged_at": "2026-12-12T18:02:42Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "security-audit-skill",
+      "attempt": 1,
+      "quality_score": 7.4,
+      "approved": false,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.2,
+        "actionability": 1.8,
+        "audio_captions": 1.0,
+        "loop_engagement": 1.6
+      },
+      "critique_notes": [
+        "SRT file is severely misaligned, starting late at 8.4s with massive 9+ second cue blocks.",
+        "Visual design, pacing, and developer utility are excellent and highly actionable.",
+        "Audio pacing and subtitle generation need complete re-syncing across the full 34-second duration.",
+        "Duration 34.8s is outside 35-48s."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-12T18:10:42Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "security-audit-skill",
+      "attempt": 2,
+      "quality_score": 7.7,
+      "approved": false,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.1,
+        "actionability": 1.8,
+        "audio_captions": 1.6,
+        "loop_engagement": 1.5
+      },
+      "critique_notes": [
+        "Opening title card lacks motion in the first 3 sampled frames.",
+        "The trailing final line breaks natural cadence and harms loop seamlessness.",
+        "Technical UI graphics and comparison table are exceptionally well-executed.",
+        "Duration 34.9s is outside 35-48s."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-12T18:15:12Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "security-audit-skill",
+      "attempt": 3,
+      "quality_score": 8.6,
+      "approved": true,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.8,
+        "actionability": 1.8,
+        "audio_captions": 1.5,
+        "loop_engagement": 1.8
+      },
+      "critique_notes": [
+        "The video pacing and workflow demonstration are exceptionally clear and professional.",
+        "The transition into the loop is mathematically and narratively tight ('need to' -> 'Stop wasting...').",
+        "Fix the small SRT transcription glitch in cue 10 where 'matches' appears as an artifact."
+      ],
+      "fix_target": "audio",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-12T18:18:50Z"
+    }
+  ],
+  "vidiq_credits": {}
+}
