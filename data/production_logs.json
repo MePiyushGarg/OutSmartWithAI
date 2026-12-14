@@ -130,6 +130,36 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-12T18:36:27Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "context-mode",
+      "attempt": 1,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-14T01:42:40Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "context-mode",
+      "attempt": 2,
+      "quality_score": 8.6,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.4,
+        "actionability": 1.7,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "High-impact opening hook utilizing percentage and financial pain points.",
+        "Flawless sentence loop that drives re-watches.",
+        "Noticeable text clipping/truncation ('using S') on card sublines in multiple scenes.",
+        "Practical, actionable developer workflows with real terminal commands."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-14T01:46:24Z"
     }
   ],
   "vidiq_credits": {}
