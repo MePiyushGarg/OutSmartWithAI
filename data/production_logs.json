@@ -160,6 +160,59 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-14T01:46:24Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Hyperframes",
+      "attempt": 1,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-15T07:33:26Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Hyperframes",
+      "attempt": 2,
+      "quality_score": 7.2,
+      "approved": false,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.7,
+        "actionability": 1.4,
+        "audio_captions": 0.8,
+        "loop_engagement": 1.6
+      },
+      "critique_notes": [
+        "SRT contains overlapping cues and synchronization errors exceeding 0.5s at the end.",
+        "Inflated statistic ('100k+ GitHub stars') damages developer credibility and trust.",
+        "Visual pacing, code formatting, and lower-third compliance are excellent.",
+        "Caption file problems: cue 14 overlaps the previous cue; last cue ends at 38.0s but speech ends at 37.2s (sync > 0.5s)"
+      ],
+      "fix_target": "audio",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-15T07:39:33Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Hyperframes",
+      "attempt": 3,
+      "quality_score": 8.8,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.6,
+        "actionability": 1.7,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "Hook successfully captures attention within 3 seconds using quantified time loss.",
+        "Visual transitions occur roughly every 3 seconds keeping retention high.",
+        "Actionable developer steps make it highly saveable and shareable.",
+        "Audio delivery and technical specs meet platform best practices."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-15T07:43:00Z"
     }
   ],
   "vidiq_credits": {}
