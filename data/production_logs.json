@@ -213,6 +213,28 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-15T07:43:00Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Hyperframes",
+      "attempt": 1,
+      "quality_score": 9.1,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.7,
+        "actionability": 1.9,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "High-value technical content with authentic open-source tool demonstration.",
+        "Seamless cyclical loop creates passive re-watches.",
+        "Visuals are clean and legible, though adding subtle kinetic zoom on code snippets would elevate retention."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-16T04:46:13Z"
     }
   ],
   "vidiq_credits": {}
