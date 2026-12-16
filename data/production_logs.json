@@ -235,6 +235,49 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-16T04:46:13Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Hyperframes",
+      "attempt": 1,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-16T19:59:05Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Hyperframes",
+      "attempt": 2,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-16T20:04:41Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Hyperframes",
+      "attempt": 3,
+      "error": "Could not fit the narration into the required scene/total timing",
+      "logged_at": "2026-12-16T20:13:46Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Hyperframes",
+      "attempt": 4,
+      "quality_score": 9.0,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.7,
+        "actionability": 1.8,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "The hook successfully grabs attention by quantifying time savings and highlighting software editing fatigue.",
+        "Visual pacing is fast, but substituting static text steps with real terminal/IDE screencasts will increase perceived authenticity.",
+        "The loop setup is textbook execution, driving high retention through seamless repetition."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-16T20:20:35Z"
     }
   ],
   "vidiq_credits": {}
