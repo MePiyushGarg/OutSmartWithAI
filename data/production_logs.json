@@ -278,6 +278,62 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-16T20:20:35Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Decepticon",
+      "attempt": 1,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-17T16:28:52Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Decepticon",
+      "attempt": 2,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-17T16:29:52Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Decepticon",
+      "attempt": 3,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-17T16:30:54Z"
+    },
+    {
+      "status": "attempt_error",
+      "tool_name": "Decepticon",
+      "attempt": 4,
+      "error": "All LLM providers failed or no API key set. gemini: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "logged_at": "2026-12-17T16:31:50Z"
+    },
+    {
+      "status": "topic_discarded",
+      "tool_name": "Decepticon",
+      "rank": 1,
+      "logged_at": "2026-12-17T16:31:50Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "mattpocock/skills",
+      "attempt": 1,
+      "quality_score": 8.8,
+      "approved": true,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.8,
+        "actionability": 1.8,
+        "audio_captions": 1.9,
+        "loop_engagement": 1.6
+      },
+      "critique_notes": [
+        "High-value technical content with clear and actionable developer workflows.",
+        "Visual execution is crisp and well-paced, avoiding slideshow fatigue.",
+        "The loop transition can be significantly tightened to boost retention via seamless replays."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-17T16:40:09Z"
     }
   ],
   "vidiq_credits": {}
