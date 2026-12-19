@@ -334,6 +334,27 @@
       "fix_target": "script",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-17T16:40:09Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "Cinetic",
+      "attempt": 1,
+      "quality_score": 8.3,
+      "approved": true,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.7,
+        "actionability": 1.8,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.3
+      },
+      "critique_notes": [
+        "Video length of 35.6s is slightly long for optimal retention in this tech tutorial niche.",
+        "The ending mismatch between visual (GitHub stats) and narration fragment damages replay value and loop smoothness."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-19T15:32:07Z"
     }
   ],
   "vidiq_credits": {}
