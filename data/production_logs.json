@@ -456,6 +456,27 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-20T15:53:07Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "VoiceStudio",
+      "attempt": 1,
+      "quality_score": 8.7,
+      "approved": true,
+      "pillars": {
+        "hook": 1.8,
+        "visual": 1.7,
+        "actionability": 1.8,
+        "audio_captions": 1.5,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "Remove the duplicate word stutter in SRT cue 10.",
+        "Refine final audio timing so the loop transition feels completely natural."
+      ],
+      "fix_target": "audio",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-21T19:50:17Z"
     }
   ],
   "vidiq_credits": {}
