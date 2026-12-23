@@ -477,6 +477,28 @@
       "fix_target": "audio",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-21T19:50:17Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "NVIDIA NOCA",
+      "attempt": 1,
+      "quality_score": 8.5,
+      "approved": true,
+      "pillars": {
+        "hook": 1.7,
+        "visual": 1.4,
+        "actionability": 1.7,
+        "audio_captions": 1.8,
+        "loop_engagement": 1.9
+      },
+      "critique_notes": [
+        "Opening title card holds statically for too long (first 2.5 seconds show identical frames).",
+        "Pacing picks up nicely with terminal and node graphics later in the video.",
+        "Seamless loop execution is top-tier."
+      ],
+      "fix_target": "visuals",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-23T17:23:25Z"
     }
   ],
   "vidiq_credits": {}
