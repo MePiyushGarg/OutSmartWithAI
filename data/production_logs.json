@@ -499,6 +499,97 @@
       "fix_target": "visuals",
       "voice": "en-US-AndrewMultilingualNeural",
       "logged_at": "2026-12-23T17:23:25Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "t3code",
+      "attempt": 1,
+      "quality_score": 7.2,
+      "approved": false,
+      "pillars": {
+        "hook": 1.5,
+        "visual": 1.4,
+        "actionability": 1.7,
+        "audio_captions": 1.3,
+        "loop_engagement": 1.3
+      },
+      "critique_notes": [
+        "Opening lacks a high-impact quantitative hook in the first 3 seconds.",
+        "Text clipping present on the Step 2 card UI.",
+        "SRT sync error at cue 1 ('on the go.').",
+        "Abrupt ending with an unfinished sentence prevents proper looping."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-24T17:12:26Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "t3code",
+      "attempt": 2,
+      "quality_score": 7.1,
+      "approved": false,
+      "pillars": {
+        "hook": 1.6,
+        "visual": 1.4,
+        "actionability": 1.7,
+        "audio_captions": 0.8,
+        "loop_engagement": 1.6
+      },
+      "critique_notes": [
+        "SRT file contains overlapping cues and bad durations at the end of the video.",
+        "Visual execution and script actionability are exceptionally polished.",
+        "Duration 33.5s is outside 35-48s.",
+        "Caption file problems: cue 12 overlaps the previous cue; cue 13 overlaps the previous cue; cue 14 overlaps the previous cue; last cue ends at 33.7s but speech ends at 32.8s (sync > 0.5s)"
+      ],
+      "fix_target": "audio",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-24T17:21:41Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "t3code",
+      "attempt": 3,
+      "quality_score": 7.5,
+      "approved": false,
+      "pillars": {
+        "hook": 1.6,
+        "visual": 1.2,
+        "actionability": 1.7,
+        "audio_captions": 1.3,
+        "loop_engagement": 1.7
+      },
+      "critique_notes": [
+        "SRT timing is incomplete, missing the first 7 seconds of speech.",
+        "Cue 2 duration is too long (6.0s) and exceeds the 3.5s limit.",
+        "Visuals and script structure are solid and professional.",
+        "Duration 34.1s is outside 35-48s."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-24T17:26:33Z"
+    },
+    {
+      "status": "attempt",
+      "tool_name": "t3code",
+      "attempt": 4,
+      "quality_score": 8.1,
+      "approved": true,
+      "pillars": {
+        "hook": 1.4,
+        "visual": 1.7,
+        "actionability": 1.8,
+        "audio_captions": 1.5,
+        "loop_engagement": 1.7
+      },
+      "critique_notes": [
+        "The opening 3 seconds lack motion and dynamic scroll-stopping elements.",
+        "Subtitle timing in cue 2 is way too long at 5 seconds; split into shorter chunks.",
+        "The core developer workflow tutorial is top-tier and highly actionable."
+      ],
+      "fix_target": "script",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "logged_at": "2026-12-24T17:32:41Z"
     }
   ],
   "vidiq_credits": {}
